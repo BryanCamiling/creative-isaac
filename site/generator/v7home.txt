@@ -1,0 +1,30 @@
+CHAPTERS = [
+ ("Contents · A field guide", "A field guide to automation specialists.", "Six short chapters on hiring a HubSpot or automation specialist who works inside your team. Keep scrolling to turn the pages."),
+ ("I / VI · The problem", "The hire you can’t find.", "Your HubSpot is full of half-built workflows. The person who could fix them is either a full-time hire you can’t justify yet, or a freelancer who disappears after the build."),
+ ("II / VI · Vetting", "Vetted, not sourced.", "Every specialist builds a working automation in your platform and walks us through each decision. You interview a shortlist of two or three and choose. No one is placed without your yes."),
+ ("III / VI · HubSpot", "HubSpot, lived in.", "Lifecycle stages sales and marketing agree on. Speed-to-lead routing so no form waits overnight. Clean data, and coded actions where native workflows fall short."),
+ ("IV / VI · Platforms", "Six platforms, one standard.", "HubSpot, Salesforce, Monday.com, ClickUp, Make and n8n. Each specialist is tested on a real build in the platform you run, and documents every workflow as it ships."),
+ ("V / VI · Engagements", "Four ways to work.", "A dedicated specialist, fractional hours, a pod with one point of contact, or a scoped project with an end date. Pick the shape before the rate."),
+ ("VI / VI · Next step", "Tell us what keeps breaking.", "A 45-minute matching call, screen shared, no deck. You leave with a shortlist plan, or an honest answer that we are not the right fit."),
+]
+
+def build_home():
+    def card(i, n, t, d):
+        go = '<a class="go" href="/contact/">Book a matching call →</a>' if i == len(CHAPTERS) - 1 else ''
+        return f'<div class="chapter" data-chapter><div class="wrap"><div class="ch-card"><span class="ch-n">{n}</span><h2>{t}</h2><p>{d}</p>{go}</div></div></div>'
+    chapters = "".join(card(i, n, t, d) for i, (n, t, d) in enumerate(CHAPTERS))
+    plats = "".join(f"<span>{p}</span>" for p in ["HubSpot", "Salesforce", "Monday.com", "ClickUp", "Make", "n8n"] * 2)
+    rows = "".join(f'''<a class="erow reveal" href="/engagements/#{s}"><span class="n">{n}</span><div><h3>{t}</h3><p>{d}</p></div><span class="go" aria-hidden="true">→</span></a>''' for s, n, t, _, d, _, _ in ENG)
+    inds = "".join(f'<a href="/industries/#{s}">{n}</a>' for s, n, _, _ in INDUSTRIES)
+    body = f'''<div class="stage" data-diorama data-src="/assets/diorama.js?v=7" aria-hidden="true"></div>
+<div class="book-story" id="story" data-story>
+<section class="v6-hero"><div class="wrap">
+<p class="kicker">Creative ISAAC · HubSpot &amp; automation specialists</p>
+<h1 class="mega">Automation specialists <em>on your team.</em></h1>
+<div class="hero-foot"><p class="lede">Vetted specialists in HubSpot, Salesforce, Monday.com, ClickUp, Make and n8n, placed inside your team, usually within a month. You direct the work. We handle sourcing, vetting, contracts and cover.</p>
+<div class="cta-row mt0"><a class="btn btn-primary" href="/contact/">Book a matching call <span class="arr">→</span></a><a class="btn btn-ghost" href="#chapters">Open the field guide</a></div></div>
+<a class="scroll-cue" href="#chapters">Scroll to open the book</a>
+</div></section>
+<section class="story" id="chapters" aria-label="A field guide to automation specialists, in six chapters">{chapters}</section>
+</div>
+

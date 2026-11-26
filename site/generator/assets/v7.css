@@ -1,0 +1,63 @@
+/* v7: "field guide". A 3D book on a walnut desk opens and turns its pages as you scroll; editorial serif type on warm black.
+   Loaded after v6.css and overrides its colours and type. */
+body.v7{background:#0d0907;color:#E9DFCB;--ed:"Instrument Serif","Iowan Old Style",Georgia,serif;--cream:#F4EAD6;--line:rgba(244,234,214,.14);--muted:#B9AB95}
+.v7 .site-header{background:rgba(13,9,7,.5)}
+.v7 .site-header.scrolled{border-bottom-color:var(--line)}
+.v7 .brand,.v7 .nav a{color:var(--cream)}
+.v7 .brand-name b{color:var(--amber)}.v7 .brand-sub{color:var(--muted)}
+@media (max-width:1180px){.v7 .nav{background:#0d0907;border-bottom-color:var(--line)}}
+.v7 h2,.v7 .big,.v7 .nums b,.v7 .erow h3,.v7 .hub-list b,.v7 .ind-cloud a,.v7 .mega-cta a,.v7 .marquee .track{font-family:var(--ed);font-weight:400;letter-spacing:-.015em}
+.v7 h2{color:var(--cream)}.v7 .lede{color:var(--muted)}.v7 .lede a,.v7 .answer a,.v7 .hub-sec p a{color:var(--amber)}
+.v7 .stage{background:radial-gradient(70% 70% at 62% 48%,#2a1a10 0%,#160e09 55%,#0d0907 100%)}
+.v7 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 55% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.v7 .v6-hero{background:linear-gradient(90deg,rgba(13,9,7,.88) 0%,rgba(13,9,7,.45) 42%,transparent 66%)}
+.v7 .kicker{color:var(--amber)}
+.v7 .mega{font-family:var(--ed);font-weight:400;font-size:clamp(3.4rem,min(8.6vw,16vh),10rem);line-height:.9;letter-spacing:-.02em;color:var(--cream);max-width:8.5ch}
+.v7 .mega em{font-style:italic;color:var(--amber)}
+.v7 .hero-foot .lede{color:#CFC2AC}
+.v7 .scroll-cue{color:var(--amber)}.v7 .scroll-cue::after{background:linear-gradient(var(--amber),transparent)}
+/* chapter cards: in the page flow without WebGL; pinned like an index card while the book is live */
+.v7 .ch-card{background:#F2EBDD;color:#1d1a16;border:0;border-radius:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);backdrop-filter:none;-webkit-backdrop-filter:none;padding:26px 30px 28px;max-width:400px}
+.v7 .chapter.on .ch-card{border:0}
+.v7 .ch-n{font:500 .72rem var(--sans);letter-spacing:.2em;color:#a8701f}
+.v7 .ch-card h2{font-family:var(--ed);font-weight:400;color:#1d1a16;font-size:clamp(2rem,3.2vw,2.9rem);line-height:.98;letter-spacing:-.01em;margin:.3em 0 .35em}
+.v7 .ch-card p{color:#3b352d;font-size:1rem}
+.v7 .ch-card .go{display:inline-block;margin-top:14px;font:600 .9rem var(--sans);color:#1d1406;background:var(--amber);padding:10px 18px;border-radius:99px;text-decoration:none}
+body.book-live .chapter{min-height:100vh;min-height:100svh}
+body.book-live .ch-card{position:fixed;left:max(24px,calc((100vw - 1240px)/2 + 24px));bottom:36px;width:min(380px,calc(100vw - 48px));opacity:0;transform:translateY(16px) rotate(-1deg);pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);z-index:3}
+body.book-live .chapter.on .ch-card{opacity:1;transform:rotate(-1deg);pointer-events:auto}
+@media (max-width:900px){
+  .v7 .v6-hero{background:linear-gradient(0deg,rgba(13,9,7,.95) 0%,rgba(13,9,7,.6) 48%,transparent 78%)}
+  body.book-live .ch-card{left:16px;right:16px;bottom:92px;width:auto;max-width:none;padding:16px 18px 18px;transform:translateY(16px)}
+  body.book-live .chapter.on .ch-card{transform:none}
+  .v7 .ch-card h2{font-size:1.75rem}.v7 .ch-card p{font-size:.92rem;line-height:1.5}.v7 .ch-card .go{display:none}
+}
+/* editorial sections after the book */
+.v7 .statement,.v7 .nums-sec,.v7 .rows-sec,.v7 .hub-sec,.v7 .ind-sec,.v7 .faq-sec,.v7 .verse{background:#0d0907}
+.v7 .marquee{background:#F2EBDD;color:#1d1a16;transform:rotate(-1.5deg) scale(1.05)}
+.v7 .marquee .track{font-style:italic;font-size:clamp(2.2rem,6vw,5.2rem)}
+.v7 .marquee .track span::after{color:var(--amber)}
+.v7 .big{color:var(--cream);font-size:clamp(2.4rem,6vw,5.6rem);line-height:1;max-width:18ch}
+.v7 .nums{border-top-color:var(--line)}.v7 .nums b{color:var(--cream);font-size:clamp(3.6rem,8vw,7.6rem)}.v7 .nums span{color:var(--muted)}
+.v7 .erows,.v7 .erow,.v7 .hub-list,.v7 .hub-list li,.v7 .faq-sec .faq,.v7 .faq-sec .faq details{border-color:var(--line)}
+.v7 .erow{color:var(--cream)}.v7 .erow h3{font-size:clamp(2.2rem,5.4vw,4.6rem)}.v7 .erow p,.v7 .hub-list li,.v7 .faq-sec .faq .answer{color:var(--muted)}
+.v7 .erow:nth-child(even) h3{font-style:italic}
+.v7 .hub-list b{color:var(--cream);font-size:1.6rem}
+.v7 .ind-cloud a{color:rgba(244,234,214,.3);font-size:clamp(2rem,4.2vw,3.6rem)}.v7 .ind-cloud a:nth-child(odd){font-style:italic}
+.v7 .verse{color:var(--muted);font-family:var(--ed);font-size:1.5rem}
+.v7 .faq-sec .faq summary{color:var(--cream)}.v7 .faq-sec .faq summary::after{border-color:var(--cream)}
+.v7 .mega-cta a{font-size:clamp(3.4rem,11.5vw,11.5rem);line-height:.9;letter-spacing:-.025em}
+.v7 .mega-cta a span{font-style:italic}
+/* motion polish: canvas fades up, film grain, staggered card text */
+.v7 .stage .diorama-canvas{opacity:0;transition:opacity 1.6s ease}
+.v7 .stage.live .diorama-canvas{opacity:1}
+.v7 .stage::before{content:"";position:absolute;inset:-50%;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+.v7 .stage::after{z-index:3}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
+body.book-live .ch-card>*{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+body.book-live .chapter.on .ch-card>*{opacity:1;transform:none}
+body.book-live .chapter.on .ch-card>:nth-child(2){transition-delay:.08s}
+body.book-live .chapter.on .ch-card>:nth-child(3){transition-delay:.16s}
+body.book-live .chapter.on .ch-card>:nth-child(4){transition-delay:.24s}
+body.book-live .ch-card{transition:opacity .45s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){.v7 .stage::before{animation:none}}
